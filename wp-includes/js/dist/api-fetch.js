@@ -1,818 +1,594 @@
-this["wp"] = this["wp"] || {}; this["wp"]["apiFetch"] =
-/******/ (function(modules) { // webpackBootstrap
-/******/ 	// The module cache
-/******/ 	var installedModules = {};
-/******/
-/******/ 	// The require function
-/******/ 	function __webpack_require__(moduleId) {
-/******/
-/******/ 		// Check if module is in cache
-/******/ 		if(installedModules[moduleId]) {
-/******/ 			return installedModules[moduleId].exports;
-/******/ 		}
-/******/ 		// Create a new module (and put it into the cache)
-/******/ 		var module = installedModules[moduleId] = {
-/******/ 			i: moduleId,
-/******/ 			l: false,
-/******/ 			exports: {}
-/******/ 		};
-/******/
-/******/ 		// Execute the module function
-/******/ 		modules[moduleId].call(module.exports, module, module.exports, __webpack_require__);
-/******/
-/******/ 		// Flag the module as loaded
-/******/ 		module.l = true;
-/******/
-/******/ 		// Return the exports of the module
-/******/ 		return module.exports;
-/******/ 	}
-/******/
-/******/
-/******/ 	// expose the modules object (__webpack_modules__)
-/******/ 	__webpack_require__.m = modules;
-/******/
-/******/ 	// expose the module cache
-/******/ 	__webpack_require__.c = installedModules;
-/******/
-/******/ 	// define getter function for harmony exports
-/******/ 	__webpack_require__.d = function(exports, name, getter) {
-/******/ 		if(!__webpack_require__.o(exports, name)) {
-/******/ 			Object.defineProperty(exports, name, { enumerable: true, get: getter });
-/******/ 		}
-/******/ 	};
-/******/
-/******/ 	// define __esModule on exports
-/******/ 	__webpack_require__.r = function(exports) {
-/******/ 		if(typeof Symbol !== 'undefined' && Symbol.toStringTag) {
-/******/ 			Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
-/******/ 		}
-/******/ 		Object.defineProperty(exports, '__esModule', { value: true });
-/******/ 	};
-/******/
-/******/ 	// create a fake namespace object
-/******/ 	// mode & 1: value is a module id, require it
-/******/ 	// mode & 2: merge all properties of value into the ns
-/******/ 	// mode & 4: return value when already ns object
-/******/ 	// mode & 8|1: behave like require
-/******/ 	__webpack_require__.t = function(value, mode) {
-/******/ 		if(mode & 1) value = __webpack_require__(value);
-/******/ 		if(mode & 8) return value;
-/******/ 		if((mode & 4) && typeof value === 'object' && value && value.__esModule) return value;
-/******/ 		var ns = Object.create(null);
-/******/ 		__webpack_require__.r(ns);
-/******/ 		Object.defineProperty(ns, 'default', { enumerable: true, value: value });
-/******/ 		if(mode & 2 && typeof value != 'string') for(var key in value) __webpack_require__.d(ns, key, function(key) { return value[key]; }.bind(null, key));
-/******/ 		return ns;
-/******/ 	};
-/******/
-/******/ 	// getDefaultExport function for compatibility with non-harmony modules
-/******/ 	__webpack_require__.n = function(module) {
-/******/ 		var getter = module && module.__esModule ?
-/******/ 			function getDefault() { return module['default']; } :
-/******/ 			function getModuleExports() { return module; };
-/******/ 		__webpack_require__.d(getter, 'a', getter);
-/******/ 		return getter;
-/******/ 	};
-/******/
-/******/ 	// Object.prototype.hasOwnProperty.call
-/******/ 	__webpack_require__.o = function(object, property) { return Object.prototype.hasOwnProperty.call(object, property); };
-/******/
-/******/ 	// __webpack_public_path__
-/******/ 	__webpack_require__.p = "";
-/******/
-/******/
-/******/ 	// Load entry module and return exports
-/******/ 	return __webpack_require__(__webpack_require__.s = 315);
-/******/ })
-/************************************************************************/
-/******/ ({
-
-/***/ 1:
-/***/ (function(module, exports) {
-
-(function() { module.exports = this["wp"]["i18n"]; }());
-
-/***/ }),
-
-/***/ 15:
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
+(function() {
 "use strict";
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "a", function() { return _defineProperty; });
-function _defineProperty(obj, key, value) {
-  if (key in obj) {
-    Object.defineProperty(obj, key, {
-      value: value,
-      enumerable: true,
-      configurable: true,
-      writable: true
-    });
-  } else {
-    obj[key] = value;
-  }
-
-  return obj;
-}
-
-/***/ }),
-
-/***/ 21:
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-
-// CONCATENATED MODULE: ./node_modules/@babel/runtime/helpers/esm/objectWithoutPropertiesLoose.js
-function _objectWithoutPropertiesLoose(source, excluded) {
-  if (source == null) return {};
-  var target = {};
-  var sourceKeys = Object.keys(source);
-  var key, i;
-
-  for (i = 0; i < sourceKeys.length; i++) {
-    key = sourceKeys[i];
-    if (excluded.indexOf(key) >= 0) continue;
-    target[key] = source[key];
-  }
-
-  return target;
-}
-// CONCATENATED MODULE: ./node_modules/@babel/runtime/helpers/esm/objectWithoutProperties.js
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "a", function() { return _objectWithoutProperties; });
-
-function _objectWithoutProperties(source, excluded) {
-  if (source == null) return {};
-  var target = _objectWithoutPropertiesLoose(source, excluded);
-  var key, i;
-
-  if (Object.getOwnPropertySymbols) {
-    var sourceSymbolKeys = Object.getOwnPropertySymbols(source);
-
-    for (i = 0; i < sourceSymbolKeys.length; i++) {
-      key = sourceSymbolKeys[i];
-      if (excluded.indexOf(key) >= 0) continue;
-      if (!Object.prototype.propertyIsEnumerable.call(source, key)) continue;
-      target[key] = source[key];
+var wp;
+(wp ||= {}).apiFetch = (() => {
+  var __create = Object.create;
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __getProtoOf = Object.getPrototypeOf;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __commonJS = (cb, mod) => function __require() {
+    return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+  };
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
     }
-  }
+    return to;
+  };
+  var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
+    // If the importer is in node compatibility mode or this is not an ESM
+    // file that has been converted to a CommonJS file using a Babel-
+    // compatible transform (i.e. "__esModule" has not been set), then set
+    // "default" to the CommonJS "module.exports" for node compatibility.
+    isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
+    mod
+  ));
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-  return target;
-}
-
-/***/ }),
-
-/***/ 23:
-/***/ (function(module, exports) {
-
-(function() { module.exports = this["wp"]["hooks"]; }());
-
-/***/ }),
-
-/***/ 24:
-/***/ (function(module, exports) {
-
-(function() { module.exports = this["wp"]["url"]; }());
-
-/***/ }),
-
-/***/ 315:
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-
-// EXTERNAL MODULE: ./node_modules/@babel/runtime/helpers/esm/objectSpread.js
-var objectSpread = __webpack_require__(8);
-
-// EXTERNAL MODULE: ./node_modules/@babel/runtime/helpers/esm/objectWithoutProperties.js + 1 modules
-var objectWithoutProperties = __webpack_require__(21);
-
-// EXTERNAL MODULE: external {"this":["wp","i18n"]}
-var external_this_wp_i18n_ = __webpack_require__(1);
-
-// EXTERNAL MODULE: external {"this":["wp","hooks"]}
-var external_this_wp_hooks_ = __webpack_require__(23);
-
-// CONCATENATED MODULE: ./node_modules/@wordpress/api-fetch/build-module/middlewares/nonce.js
-
-
-/**
- * External dependencies
- */
-
-
-var nonce_createNonceMiddleware = function createNonceMiddleware(nonce) {
-  var usedNonce = nonce;
-  /**
-   * This is not ideal but it's fine for now.
-   *
-   * Configure heartbeat to refresh the wp-api nonce, keeping the editor
-   * authorization intact.
-   */
-
-  Object(external_this_wp_hooks_["addAction"])('heartbeat.tick', 'core/api-fetch/create-nonce-middleware', function (response) {
-    if (response['rest-nonce']) {
-      usedNonce = response['rest-nonce'];
+  // package-external:@wordpress/i18n
+  var require_i18n = __commonJS({
+    "package-external:@wordpress/i18n"(exports, module) {
+      module.exports = window.wp.i18n;
     }
   });
-  return function (options, next) {
-    var headers = options.headers || {}; // If an 'X-WP-Nonce' header (or any case-insensitive variation
-    // thereof) was specified, no need to add a nonce header.
 
-    var addNonceHeader = true;
+  // package-external:@wordpress/private-apis
+  var require_private_apis = __commonJS({
+    "package-external:@wordpress/private-apis"(exports, module) {
+      module.exports = window.wp.privateApis;
+    }
+  });
 
-    for (var headerName in headers) {
-      if (headers.hasOwnProperty(headerName)) {
-        if (headerName.toLowerCase() === 'x-wp-nonce') {
-          addNonceHeader = false;
-          break;
+  // package-external:@wordpress/url
+  var require_url = __commonJS({
+    "package-external:@wordpress/url"(exports, module) {
+      module.exports = window.wp.url;
+    }
+  });
+
+  // packages/api-fetch/build-module/index.mjs
+  var index_exports = {};
+  __export(index_exports, {
+    default: () => index_default
+  });
+  var import_i18n3 = __toESM(require_i18n(), 1);
+
+  // packages/api-fetch/build-module/lock-unlock.mjs
+  var import_private_apis = __toESM(require_private_apis(), 1);
+  var { lock, unlock } = (0, import_private_apis.__dangerousOptInToUnstableAPIsOnlyForCoreModules)(
+    "I acknowledge private features are not for use in themes or plugins and doing so will break in the next version of WordPress.",
+    "@wordpress/api-fetch"
+  );
+
+  // packages/api-fetch/build-module/middlewares/nonce.mjs
+  function createNonceMiddleware(nonce) {
+    const middleware = (options, next) => {
+      const { headers = {} } = options;
+      for (const headerName in headers) {
+        if (headerName.toLowerCase() === "x-wp-nonce" && headers[headerName] === middleware.nonce) {
+          return next(options);
         }
       }
-    }
-
-    if (addNonceHeader) {
-      // Do not mutate the original headers object, if any.
-      headers = Object(objectSpread["a" /* default */])({}, headers, {
-        'X-WP-Nonce': usedNonce
+      return next({
+        ...options,
+        headers: {
+          ...headers,
+          "X-WP-Nonce": middleware.nonce
+        }
       });
-    }
-
-    return next(Object(objectSpread["a" /* default */])({}, options, {
-      headers: headers
-    }));
-  };
-};
-
-/* harmony default export */ var middlewares_nonce = (nonce_createNonceMiddleware);
-
-// CONCATENATED MODULE: ./node_modules/@wordpress/api-fetch/build-module/middlewares/namespace-endpoint.js
-
-
-var namespace_endpoint_namespaceAndEndpointMiddleware = function namespaceAndEndpointMiddleware(options, next) {
-  var path = options.path;
-  var namespaceTrimmed, endpointTrimmed;
-
-  if (typeof options.namespace === 'string' && typeof options.endpoint === 'string') {
-    namespaceTrimmed = options.namespace.replace(/^\/|\/$/g, '');
-    endpointTrimmed = options.endpoint.replace(/^\//, '');
-
-    if (endpointTrimmed) {
-      path = namespaceTrimmed + '/' + endpointTrimmed;
-    } else {
-      path = namespaceTrimmed;
-    }
+    };
+    middleware.nonce = nonce;
+    return middleware;
   }
+  var nonce_default = createNonceMiddleware;
 
-  delete options.namespace;
-  delete options.endpoint;
-  return next(Object(objectSpread["a" /* default */])({}, options, {
-    path: path
-  }));
-};
+  // packages/api-fetch/build-module/middlewares/namespace-endpoint.mjs
+  var namespaceAndEndpointMiddleware = (options, next) => {
+    let path = options.path;
+    let namespaceTrimmed, endpointTrimmed;
+    if (typeof options.namespace === "string" && typeof options.endpoint === "string") {
+      namespaceTrimmed = options.namespace.replace(/^\/|\/$/g, "");
+      endpointTrimmed = options.endpoint.replace(/^\//, "");
+      if (endpointTrimmed) {
+        path = namespaceTrimmed + "/" + endpointTrimmed;
+      } else {
+        path = namespaceTrimmed;
+      }
+    }
+    delete options.namespace;
+    delete options.endpoint;
+    return next({
+      ...options,
+      path
+    });
+  };
+  var namespace_endpoint_default = namespaceAndEndpointMiddleware;
 
-/* harmony default export */ var namespace_endpoint = (namespace_endpoint_namespaceAndEndpointMiddleware);
-
-// CONCATENATED MODULE: ./node_modules/@wordpress/api-fetch/build-module/middlewares/root-url.js
-
-
-/**
- * Internal dependencies
- */
-
-
-var root_url_createRootURLMiddleware = function createRootURLMiddleware(rootURL) {
-  return function (options, next) {
-    return namespace_endpoint(options, function (optionsWithPath) {
-      var url = optionsWithPath.url;
-      var path = optionsWithPath.path;
-      var apiRoot;
-
-      if (typeof path === 'string') {
+  // packages/api-fetch/build-module/middlewares/root-url.mjs
+  var createRootURLMiddleware = (rootURL) => (options, next) => {
+    return namespace_endpoint_default(options, (optionsWithPath) => {
+      let url = optionsWithPath.url;
+      let path = optionsWithPath.path;
+      let apiRoot;
+      if (typeof path === "string") {
         apiRoot = rootURL;
-
-        if (-1 !== rootURL.indexOf('?')) {
-          path = path.replace('?', '&');
+        if (-1 !== rootURL.indexOf("?")) {
+          path = path.replace("?", "&");
         }
-
-        path = path.replace(/^\//, ''); // API root may already include query parameter prefix if site is
-        // configured to use plain permalinks.
-
-        if ('string' === typeof apiRoot && -1 !== apiRoot.indexOf('?')) {
-          path = path.replace('?', '&');
+        path = path.replace(/^\//, "");
+        if ("string" === typeof apiRoot && -1 !== apiRoot.indexOf("?")) {
+          path = path.replace("?", "&");
         }
-
         url = apiRoot + path;
       }
-
-      return next(Object(objectSpread["a" /* default */])({}, optionsWithPath, {
-        url: url
-      }));
-    });
-  };
-};
-
-/* harmony default export */ var root_url = (root_url_createRootURLMiddleware);
-
-// CONCATENATED MODULE: ./node_modules/@wordpress/api-fetch/build-module/middlewares/preloading.js
-var createPreloadingMiddleware = function createPreloadingMiddleware(preloadedData) {
-  return function (options, next) {
-    function getStablePath(path) {
-      var splitted = path.split('?');
-      var query = splitted[1];
-      var base = splitted[0];
-
-      if (!query) {
-        return base;
-      } // 'b=1&c=2&a=5'
-
-
-      return base + '?' + query // [ 'b=1', 'c=2', 'a=5' ]
-      .split('&') // [ [ 'b, '1' ], [ 'c', '2' ], [ 'a', '5' ] ]
-      .map(function (entry) {
-        return entry.split('=');
-      }) // [ [ 'a', '5' ], [ 'b, '1' ], [ 'c', '2' ] ]
-      .sort(function (a, b) {
-        return a[0].localeCompare(b[0]);
-      }) // [ 'a=5', 'b=1', 'c=2' ]
-      .map(function (pair) {
-        return pair.join('=');
-      }) // 'a=5&b=1&c=2'
-      .join('&');
-    }
-
-    var _options$parse = options.parse,
-        parse = _options$parse === void 0 ? true : _options$parse;
-
-    if (typeof options.path === 'string') {
-      var method = options.method || 'GET';
-      var path = getStablePath(options.path);
-
-      if (parse && 'GET' === method && preloadedData[path]) {
-        return Promise.resolve(preloadedData[path].body);
-      } else if ('OPTIONS' === method && preloadedData[method][path]) {
-        return Promise.resolve(preloadedData[method][path]);
-      }
-    }
-
-    return next(options);
-  };
-};
-
-/* harmony default export */ var preloading = (createPreloadingMiddleware);
-
-// EXTERNAL MODULE: ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js
-var asyncToGenerator = __webpack_require__(38);
-
-// EXTERNAL MODULE: external {"this":["wp","url"]}
-var external_this_wp_url_ = __webpack_require__(24);
-
-// CONCATENATED MODULE: ./node_modules/@wordpress/api-fetch/build-module/middlewares/fetch-all-middleware.js
-
-
-
-
-/**
- * WordPress dependencies
- */
- // Apply query arguments to both URL and Path, whichever is present.
-
-var fetch_all_middleware_modifyQuery = function modifyQuery(_ref, queryArgs) {
-  var path = _ref.path,
-      url = _ref.url,
-      options = Object(objectWithoutProperties["a" /* default */])(_ref, ["path", "url"]);
-
-  return Object(objectSpread["a" /* default */])({}, options, {
-    url: url && Object(external_this_wp_url_["addQueryArgs"])(url, queryArgs),
-    path: path && Object(external_this_wp_url_["addQueryArgs"])(path, queryArgs)
-  });
-}; // Duplicates parsing functionality from apiFetch.
-
-
-var fetch_all_middleware_parseResponse = function parseResponse(response) {
-  return response.json ? response.json() : Promise.reject(response);
-};
-
-var parseLinkHeader = function parseLinkHeader(linkHeader) {
-  if (!linkHeader) {
-    return {};
-  }
-
-  var match = linkHeader.match(/<([^>]+)>; rel="next"/);
-  return match ? {
-    next: match[1]
-  } : {};
-};
-
-var getNextPageUrl = function getNextPageUrl(response) {
-  var _parseLinkHeader = parseLinkHeader(response.headers.get('link')),
-      next = _parseLinkHeader.next;
-
-  return next;
-};
-
-var requestContainsUnboundedQuery = function requestContainsUnboundedQuery(options) {
-  var pathIsUnbounded = options.path && options.path.indexOf('per_page=-1') !== -1;
-  var urlIsUnbounded = options.url && options.url.indexOf('per_page=-1') !== -1;
-  return pathIsUnbounded || urlIsUnbounded;
-}; // The REST API enforces an upper limit on the per_page option. To handle large
-// collections, apiFetch consumers can pass `per_page=-1`; this middleware will
-// then recursively assemble a full response array from all available pages.
-
-
-var fetchAllMiddleware =
-/*#__PURE__*/
-function () {
-  var _ref2 = Object(asyncToGenerator["a" /* default */])(
-  /*#__PURE__*/
-  regeneratorRuntime.mark(function _callee(options, next) {
-    var response, results, nextPage, mergedResults, nextResponse, nextResults;
-    return regeneratorRuntime.wrap(function _callee$(_context) {
-      while (1) {
-        switch (_context.prev = _context.next) {
-          case 0:
-            if (!(options.parse === false)) {
-              _context.next = 2;
-              break;
-            }
-
-            return _context.abrupt("return", next(options));
-
-          case 2:
-            if (requestContainsUnboundedQuery(options)) {
-              _context.next = 4;
-              break;
-            }
-
-            return _context.abrupt("return", next(options));
-
-          case 4:
-            _context.next = 6;
-            return next(Object(objectSpread["a" /* default */])({}, fetch_all_middleware_modifyQuery(options, {
-              per_page: 100
-            }), {
-              // Ensure headers are returned for page 1.
-              parse: false
-            }));
-
-          case 6:
-            response = _context.sent;
-            _context.next = 9;
-            return fetch_all_middleware_parseResponse(response);
-
-          case 9:
-            results = _context.sent;
-
-            if (Array.isArray(results)) {
-              _context.next = 12;
-              break;
-            }
-
-            return _context.abrupt("return", results);
-
-          case 12:
-            nextPage = getNextPageUrl(response);
-
-            if (nextPage) {
-              _context.next = 15;
-              break;
-            }
-
-            return _context.abrupt("return", results);
-
-          case 15:
-            // Iteratively fetch all remaining pages until no "next" header is found.
-            mergedResults = [].concat(results);
-
-          case 16:
-            if (!nextPage) {
-              _context.next = 27;
-              break;
-            }
-
-            _context.next = 19;
-            return next(Object(objectSpread["a" /* default */])({}, options, {
-              // Ensure the URL for the next page is used instead of any provided path.
-              path: undefined,
-              url: nextPage,
-              // Ensure we still get headers so we can identify the next page.
-              parse: false
-            }));
-
-          case 19:
-            nextResponse = _context.sent;
-            _context.next = 22;
-            return fetch_all_middleware_parseResponse(nextResponse);
-
-          case 22:
-            nextResults = _context.sent;
-            mergedResults = mergedResults.concat(nextResults);
-            nextPage = getNextPageUrl(nextResponse);
-            _context.next = 16;
-            break;
-
-          case 27:
-            return _context.abrupt("return", mergedResults);
-
-          case 28:
-          case "end":
-            return _context.stop();
-        }
-      }
-    }, _callee, this);
-  }));
-
-  return function fetchAllMiddleware(_x, _x2) {
-    return _ref2.apply(this, arguments);
-  };
-}();
-
-/* harmony default export */ var fetch_all_middleware = (fetchAllMiddleware);
-
-// CONCATENATED MODULE: ./node_modules/@wordpress/api-fetch/build-module/middlewares/http-v1.js
-
-
-/**
- * Set of HTTP methods which are eligible to be overridden.
- *
- * @type {Set}
- */
-var OVERRIDE_METHODS = new Set(['PATCH', 'PUT', 'DELETE']);
-/**
- * Default request method.
- *
- * "A request has an associated method (a method). Unless stated otherwise it
- * is `GET`."
- *
- * @see  https://fetch.spec.whatwg.org/#requests
- *
- * @type {string}
- */
-
-var DEFAULT_METHOD = 'GET';
-/**
- * API Fetch middleware which overrides the request method for HTTP v1
- * compatibility leveraging the REST API X-HTTP-Method-Override header.
- *
- * @param {Object}   options Fetch options.
- * @param {Function} next    [description]
- *
- * @return {*} The evaluated result of the remaining middleware chain.
- */
-
-function httpV1Middleware(options, next) {
-  var _options = options,
-      _options$method = _options.method,
-      method = _options$method === void 0 ? DEFAULT_METHOD : _options$method;
-
-  if (OVERRIDE_METHODS.has(method.toUpperCase())) {
-    options = Object(objectSpread["a" /* default */])({}, options, {
-      headers: Object(objectSpread["a" /* default */])({}, options.headers, {
-        'X-HTTP-Method-Override': method,
-        'Content-Type': 'application/json'
-      }),
-      method: 'POST'
-    });
-  }
-
-  return next(options, next);
-}
-
-/* harmony default export */ var http_v1 = (httpV1Middleware);
-
-// CONCATENATED MODULE: ./node_modules/@wordpress/api-fetch/build-module/middlewares/user-locale.js
-/**
- * WordPress dependencies
- */
-
-
-function userLocaleMiddleware(options, next) {
-  if (typeof options.url === 'string' && !Object(external_this_wp_url_["hasQueryArg"])(options.url, '_locale')) {
-    options.url = Object(external_this_wp_url_["addQueryArgs"])(options.url, {
-      _locale: 'user'
-    });
-  }
-
-  if (typeof options.path === 'string' && !Object(external_this_wp_url_["hasQueryArg"])(options.path, '_locale')) {
-    options.path = Object(external_this_wp_url_["addQueryArgs"])(options.path, {
-      _locale: 'user'
-    });
-  }
-
-  return next(options, next);
-}
-
-/* harmony default export */ var user_locale = (userLocaleMiddleware);
-
-// CONCATENATED MODULE: ./node_modules/@wordpress/api-fetch/build-module/index.js
-
-
-
-/**
- * WordPress dependencies
- */
-
-/**
- * Internal dependencies
- */
-
-
-
-
-
-
-
-
-/**
- * Default set of header values which should be sent with every request unless
- * explicitly provided through apiFetch options.
- *
- * @type {Object}
- */
-
-var DEFAULT_HEADERS = {
-  // The backend uses the Accept header as a condition for considering an
-  // incoming request as a REST request.
-  //
-  // See: https://core.trac.wordpress.org/ticket/44534
-  Accept: 'application/json, */*;q=0.1'
-};
-/**
- * Default set of fetch option values which should be sent with every request
- * unless explicitly provided through apiFetch options.
- *
- * @type {Object}
- */
-
-var DEFAULT_OPTIONS = {
-  credentials: 'include'
-};
-var middlewares = [];
-
-function registerMiddleware(middleware) {
-  middlewares.push(middleware);
-}
-
-function apiFetch(options) {
-  var raw = function raw(nextOptions) {
-    var url = nextOptions.url,
-        path = nextOptions.path,
-        data = nextOptions.data,
-        _nextOptions$parse = nextOptions.parse,
-        parse = _nextOptions$parse === void 0 ? true : _nextOptions$parse,
-        remainingOptions = Object(objectWithoutProperties["a" /* default */])(nextOptions, ["url", "path", "data", "parse"]);
-
-    var body = nextOptions.body,
-        headers = nextOptions.headers; // Merge explicitly-provided headers with default values.
-
-    headers = Object(objectSpread["a" /* default */])({}, DEFAULT_HEADERS, headers); // The `data` property is a shorthand for sending a JSON body.
-
-    if (data) {
-      body = JSON.stringify(data);
-      headers['Content-Type'] = 'application/json';
-    }
-
-    var responsePromise = window.fetch(url || path, Object(objectSpread["a" /* default */])({}, DEFAULT_OPTIONS, remainingOptions, {
-      body: body,
-      headers: headers
-    }));
-
-    var checkStatus = function checkStatus(response) {
-      if (response.status >= 200 && response.status < 300) {
-        return response;
-      }
-
-      throw response;
-    };
-
-    var parseResponse = function parseResponse(response) {
-      if (parse) {
-        if (response.status === 204) {
-          return null;
-        }
-
-        return response.json ? response.json() : Promise.reject(response);
-      }
-
-      return response;
-    };
-
-    return responsePromise.then(checkStatus).then(parseResponse).catch(function (response) {
-      if (!parse) {
-        throw response;
-      }
-
-      var invalidJsonError = {
-        code: 'invalid_json',
-        message: Object(external_this_wp_i18n_["__"])('The response is not a valid JSON response.')
-      };
-
-      if (!response || !response.json) {
-        throw invalidJsonError;
-      }
-
-      return response.json().catch(function () {
-        throw invalidJsonError;
-      }).then(function (error) {
-        var unknownError = {
-          code: 'unknown_error',
-          message: Object(external_this_wp_i18n_["__"])('An unknown error occurred.')
-        };
-        throw error || unknownError;
+      return next({
+        ...optionsWithPath,
+        url
       });
     });
   };
+  var root_url_default = createRootURLMiddleware;
 
-  var steps = [raw, fetch_all_middleware, http_v1, namespace_endpoint, user_locale].concat(middlewares).reverse();
-
-  var runMiddleware = function runMiddleware(index) {
-    return function (nextOptions) {
-      var nextMiddleware = steps[index];
-      var next = runMiddleware(index + 1);
-      return nextMiddleware(nextOptions, next);
+  // packages/api-fetch/build-module/middlewares/preloading.mjs
+  var import_url = __toESM(require_url(), 1);
+  var ENABLE_MULTI_USE = /* @__PURE__ */ Symbol("preloadingEnableMultiUse");
+  var CLEAR = /* @__PURE__ */ Symbol("preloadingClear");
+  function createPreloadingMiddleware(preloadedData) {
+    const { OPTIONS = {}, ...GET } = Object.fromEntries(
+      Object.entries(preloadedData).map(([path, data]) => [
+        (0, import_url.normalizePath)(path),
+        data
+      ])
+    );
+    const unusedGet = new Set(Object.keys(GET));
+    const unusedOptions = new Set(Object.keys(OPTIONS));
+    let multiUse = false;
+    const middleware = (options, next) => {
+      const { parse = true } = options;
+      let rawPath = options.path;
+      if (!rawPath && options.url) {
+        const { rest_route: pathFromQuery, ...queryArgs } = (0, import_url.getQueryArgs)(
+          options.url
+        );
+        if (typeof pathFromQuery === "string") {
+          rawPath = (0, import_url.addQueryArgs)(pathFromQuery, queryArgs);
+        }
+      }
+      if (typeof rawPath !== "string") {
+        return next(options);
+      }
+      const method = options.method || "GET";
+      const path = (0, import_url.normalizePath)(rawPath);
+      if ("GET" === method && GET[path]) {
+        const data = GET[path];
+        if (!multiUse) {
+          delete GET[path];
+        }
+        unusedGet.delete(path);
+        return prepareResponse(data, !!parse);
+      } else if ("OPTIONS" === method && OPTIONS[path]) {
+        const data = OPTIONS[path];
+        if (!multiUse) {
+          delete OPTIONS[path];
+        }
+        unusedOptions.delete(path);
+        return prepareResponse(data, !!parse);
+      }
+      return next(options);
     };
-  };
-
-  return runMiddleware(0)(options);
-}
-
-apiFetch.use = registerMiddleware;
-apiFetch.createNonceMiddleware = middlewares_nonce;
-apiFetch.createPreloadingMiddleware = preloading;
-apiFetch.createRootURLMiddleware = root_url;
-apiFetch.fetchAllMiddleware = fetch_all_middleware;
-/* harmony default export */ var build_module = __webpack_exports__["default"] = (apiFetch);
-
-
-/***/ }),
-
-/***/ 38:
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "a", function() { return _asyncToGenerator; });
-function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) {
-  try {
-    var info = gen[key](arg);
-    var value = info.value;
-  } catch (error) {
-    reject(error);
-    return;
-  }
-
-  if (info.done) {
-    resolve(value);
-  } else {
-    Promise.resolve(value).then(_next, _throw);
-  }
-}
-
-function _asyncToGenerator(fn) {
-  return function () {
-    var self = this,
-        args = arguments;
-    return new Promise(function (resolve, reject) {
-      var gen = fn.apply(self, args);
-
-      function _next(value) {
-        asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value);
+    middleware[ENABLE_MULTI_USE] = () => {
+      multiUse = true;
+    };
+    middleware[CLEAR] = () => {
+      const tags = [
+        ...Array.from(unusedGet, (p) => `GET ${p}`),
+        ...Array.from(unusedOptions, (p) => `OPTIONS ${p}`)
+      ];
+      if (tags.length) {
+        console.warn(
+          "[api-fetch][preload] Some preloads were never consumed:",
+          tags
+        );
+      } else {
+        console.log("[api-fetch][preload] All preloads consumed.");
       }
-
-      function _throw(err) {
-        asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err);
+      unusedGet.clear();
+      unusedOptions.clear();
+      for (const key of Object.keys(GET)) {
+        delete GET[key];
       }
-
-      _next(undefined);
-    });
-  };
-}
-
-/***/ }),
-
-/***/ 8:
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "a", function() { return _objectSpread; });
-/* harmony import */ var _defineProperty__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(15);
-
-function _objectSpread(target) {
-  for (var i = 1; i < arguments.length; i++) {
-    var source = arguments[i] != null ? arguments[i] : {};
-    var ownKeys = Object.keys(source);
-
-    if (typeof Object.getOwnPropertySymbols === 'function') {
-      ownKeys = ownKeys.concat(Object.getOwnPropertySymbols(source).filter(function (sym) {
-        return Object.getOwnPropertyDescriptor(source, sym).enumerable;
-      }));
+      for (const key of Object.keys(OPTIONS)) {
+        delete OPTIONS[key];
+      }
+    };
+    return middleware;
+  }
+  function prepareResponse(responseData, parse) {
+    if (parse) {
+      return Promise.resolve(responseData.body);
     }
+    try {
+      return Promise.resolve(
+        new window.Response(JSON.stringify(responseData.body), {
+          status: 200,
+          statusText: "OK",
+          headers: responseData.headers
+        })
+      );
+    } catch {
+      Object.entries(
+        responseData.headers
+      ).forEach(([key, value]) => {
+        if (key.toLowerCase() === "link") {
+          responseData.headers[key] = value.replace(
+            /<([^>]+)>/,
+            (_, url) => `<${encodeURI(url)}>`
+          );
+        }
+      });
+      return Promise.resolve(
+        parse ? responseData.body : new window.Response(JSON.stringify(responseData.body), {
+          status: 200,
+          statusText: "OK",
+          headers: responseData.headers
+        })
+      );
+    }
+  }
+  var preloading_default = createPreloadingMiddleware;
 
-    ownKeys.forEach(function (key) {
-      Object(_defineProperty__WEBPACK_IMPORTED_MODULE_0__[/* default */ "a"])(target, key, source[key]);
+  // packages/api-fetch/build-module/middlewares/fetch-all-middleware.mjs
+  var import_url2 = __toESM(require_url(), 1);
+  var modifyQuery = ({ path, url, ...options }, queryArgs) => ({
+    ...options,
+    url: url && (0, import_url2.addQueryArgs)(url, queryArgs),
+    path: path && (0, import_url2.addQueryArgs)(path, queryArgs)
+  });
+  var parseResponse = (response) => response.json ? response.json() : Promise.reject(response);
+  var parseLinkHeader = (linkHeader) => {
+    if (!linkHeader) {
+      return {};
+    }
+    const match = linkHeader.match(/<([^>]+)>; rel="next"/);
+    return match ? {
+      next: match[1]
+    } : {};
+  };
+  var getNextPageUrl = (response) => {
+    const { next } = parseLinkHeader(response.headers.get("link"));
+    return next;
+  };
+  var requestContainsUnboundedQuery = (options) => {
+    const pathIsUnbounded = !!options.path && options.path.indexOf("per_page=-1") !== -1;
+    const urlIsUnbounded = !!options.url && options.url.indexOf("per_page=-1") !== -1;
+    return pathIsUnbounded || urlIsUnbounded;
+  };
+  var fetchAllMiddleware = async (options, next) => {
+    if (options.parse === false) {
+      return next(options);
+    }
+    if (!requestContainsUnboundedQuery(options)) {
+      return next(options);
+    }
+    const response = await index_default({
+      ...modifyQuery(options, {
+        per_page: 100
+      }),
+      // Ensure headers are returned for page 1.
+      parse: false
     });
+    const results = await parseResponse(response);
+    if (!Array.isArray(results)) {
+      return results;
+    }
+    let nextPage = getNextPageUrl(response);
+    if (!nextPage) {
+      return results;
+    }
+    let mergedResults = [].concat(results);
+    while (nextPage) {
+      const nextResponse = await index_default({
+        ...options,
+        // Ensure the URL for the next page is used instead of any provided path.
+        path: void 0,
+        url: nextPage,
+        // Ensure we still get headers so we can identify the next page.
+        parse: false
+      });
+      const nextResults = await parseResponse(nextResponse);
+      mergedResults = mergedResults.concat(nextResults);
+      nextPage = getNextPageUrl(nextResponse);
+    }
+    return mergedResults;
+  };
+  var fetch_all_middleware_default = fetchAllMiddleware;
+
+  // packages/api-fetch/build-module/middlewares/http-v1.mjs
+  var OVERRIDE_METHODS = /* @__PURE__ */ new Set(["PATCH", "PUT", "DELETE"]);
+  var DEFAULT_METHOD = "GET";
+  var httpV1Middleware = (options, next) => {
+    const { method = DEFAULT_METHOD } = options;
+    if (OVERRIDE_METHODS.has(method.toUpperCase())) {
+      options = {
+        ...options,
+        headers: {
+          "Content-Type": "application/json",
+          ...options.headers,
+          "X-HTTP-Method-Override": method
+        },
+        method: "POST"
+      };
+    }
+    return next(options);
+  };
+  var http_v1_default = httpV1Middleware;
+
+  // packages/api-fetch/build-module/middlewares/user-locale.mjs
+  var import_url3 = __toESM(require_url(), 1);
+  var userLocaleMiddleware = (options, next) => {
+    if (typeof options.url === "string" && !(0, import_url3.hasQueryArg)(options.url, "_locale")) {
+      options.url = (0, import_url3.addQueryArgs)(options.url, { _locale: "user" });
+    }
+    if (typeof options.path === "string" && !(0, import_url3.hasQueryArg)(options.path, "_locale")) {
+      options.path = (0, import_url3.addQueryArgs)(options.path, { _locale: "user" });
+    }
+    return next(options);
+  };
+  var user_locale_default = userLocaleMiddleware;
+
+  // packages/api-fetch/build-module/middlewares/media-upload.mjs
+  var import_i18n2 = __toESM(require_i18n(), 1);
+
+  // packages/api-fetch/build-module/utils/response.mjs
+  var import_i18n = __toESM(require_i18n(), 1);
+  async function parseJsonAndNormalizeError(response) {
+    try {
+      return await response.json();
+    } catch {
+      throw {
+        code: "invalid_json",
+        message: (0, import_i18n.__)("The response is not a valid JSON response.")
+      };
+    }
+  }
+  async function parseResponseAndNormalizeError(response, shouldParseResponse = true) {
+    if (!shouldParseResponse) {
+      return response;
+    }
+    if (response.status === 204) {
+      return null;
+    }
+    return await parseJsonAndNormalizeError(response);
+  }
+  async function parseAndThrowError(response, shouldParseResponse = true) {
+    if (!shouldParseResponse) {
+      throw response;
+    }
+    throw await parseJsonAndNormalizeError(response);
   }
 
-  return target;
-}
+  // packages/api-fetch/build-module/middlewares/media-upload.mjs
+  function isMediaUploadRequest(options) {
+    const isCreateMethod = !!options.method && options.method === "POST";
+    const isMediaEndpoint = !!options.path && options.path.indexOf("/wp/v2/media") !== -1 || !!options.url && options.url.indexOf("/wp/v2/media") !== -1;
+    return isMediaEndpoint && isCreateMethod;
+  }
+  var mediaUploadMiddleware = (options, next) => {
+    if (!isMediaUploadRequest(options)) {
+      return next(options);
+    }
+    let retries = 0;
+    const maxRetries = 5;
+    const postProcess = (attachmentId) => {
+      retries++;
+      return next({
+        path: `/wp/v2/media/${attachmentId}/post-process`,
+        method: "POST",
+        data: { action: "create-image-subsizes" },
+        parse: false
+      }).catch(() => {
+        if (retries < maxRetries) {
+          return postProcess(attachmentId);
+        }
+        next({
+          path: `/wp/v2/media/${attachmentId}?force=true`,
+          method: "DELETE"
+        });
+        return Promise.reject();
+      });
+    };
+    return next({ ...options, parse: false }).catch((response) => {
+      if (!(response instanceof globalThis.Response)) {
+        return Promise.reject(response);
+      }
+      const attachmentId = response.headers.get(
+        "x-wp-upload-attachment-id"
+      );
+      if (response.status >= 500 && response.status < 600 && attachmentId) {
+        return postProcess(attachmentId).catch(() => {
+          if (options.parse !== false) {
+            return Promise.reject({
+              code: "post_process",
+              message: (0, import_i18n2.__)(
+                "Media upload failed. If this is a photo or a large image, please scale it down and try again."
+              )
+            });
+          }
+          return Promise.reject(response);
+        });
+      }
+      return parseAndThrowError(response, options.parse);
+    }).then(
+      (response) => parseResponseAndNormalizeError(response, options.parse)
+    );
+  };
+  var media_upload_default = mediaUploadMiddleware;
 
-/***/ })
+  // packages/api-fetch/build-module/middlewares/theme-preview.mjs
+  var import_url4 = __toESM(require_url(), 1);
+  var createThemePreviewMiddleware = (themePath) => (options, next) => {
+    if (typeof options.url === "string") {
+      const wpThemePreview = (0, import_url4.getQueryArg)(
+        options.url,
+        "wp_theme_preview"
+      );
+      if (wpThemePreview === void 0) {
+        options.url = (0, import_url4.addQueryArgs)(options.url, {
+          wp_theme_preview: themePath
+        });
+      } else if (wpThemePreview === "") {
+        options.url = (0, import_url4.removeQueryArgs)(
+          options.url,
+          "wp_theme_preview"
+        );
+      }
+    }
+    if (typeof options.path === "string") {
+      const wpThemePreview = (0, import_url4.getQueryArg)(
+        options.path,
+        "wp_theme_preview"
+      );
+      if (wpThemePreview === void 0) {
+        options.path = (0, import_url4.addQueryArgs)(options.path, {
+          wp_theme_preview: themePath
+        });
+      } else if (wpThemePreview === "") {
+        options.path = (0, import_url4.removeQueryArgs)(
+          options.path,
+          "wp_theme_preview"
+        );
+      }
+    }
+    return next(options);
+  };
+  var theme_preview_default = createThemePreviewMiddleware;
 
-/******/ })["default"];
+  // packages/api-fetch/build-module/index.mjs
+  var DEFAULT_HEADERS = {
+    // The backend uses the Accept header as a condition for considering an
+    // incoming request as a REST request.
+    //
+    // See: https://core.trac.wordpress.org/ticket/44534
+    Accept: "application/json, */*;q=0.1"
+  };
+  var DEFAULT_OPTIONS = {
+    credentials: "include"
+  };
+  var middlewares = [
+    user_locale_default,
+    namespace_endpoint_default,
+    http_v1_default,
+    fetch_all_middleware_default
+  ];
+  function registerMiddleware(middleware) {
+    middlewares.unshift(middleware);
+  }
+  function enablePreloadMultiUse() {
+    for (const middleware of middlewares) {
+      middleware[ENABLE_MULTI_USE]?.();
+    }
+  }
+  function clearPreloadedData() {
+    for (const middleware of middlewares) {
+      middleware[CLEAR]?.();
+    }
+  }
+  var defaultFetchHandler = (nextOptions) => {
+    const { url, path, data, parse = true, ...remainingOptions } = nextOptions;
+    let { body, headers } = nextOptions;
+    headers = { ...DEFAULT_HEADERS, ...headers };
+    if (data) {
+      body = JSON.stringify(data);
+      headers["Content-Type"] = "application/json";
+    }
+    const responsePromise = globalThis.fetch(
+      // Fall back to explicitly passing `window.location` which is the behavior if `undefined` is passed.
+      url || path || window.location.href,
+      {
+        ...DEFAULT_OPTIONS,
+        ...remainingOptions,
+        body,
+        headers
+      }
+    );
+    return responsePromise.then(
+      (response) => {
+        if (!response.ok) {
+          return parseAndThrowError(response, parse);
+        }
+        return parseResponseAndNormalizeError(response, parse);
+      },
+      (err) => {
+        if (err && err.name === "AbortError") {
+          throw err;
+        }
+        if (!globalThis.navigator.onLine) {
+          throw {
+            code: "offline_error",
+            message: (0, import_i18n3.__)(
+              "Unable to connect. Please check your Internet connection."
+            )
+          };
+        }
+        throw {
+          code: "fetch_error",
+          message: (0, import_i18n3.__)(
+            "Could not get a valid response from the server."
+          )
+        };
+      }
+    );
+  };
+  var fetchHandler = defaultFetchHandler;
+  function setFetchHandler(newFetchHandler) {
+    fetchHandler = newFetchHandler;
+  }
+  var apiFetch = (options) => {
+    const enhancedHandler = middlewares.reduceRight(
+      (next, middleware) => {
+        return (workingOptions) => middleware(workingOptions, next);
+      },
+      fetchHandler
+    );
+    return enhancedHandler(options).catch((error) => {
+      if (error.code !== "rest_cookie_invalid_nonce") {
+        return Promise.reject(error);
+      }
+      return globalThis.fetch(apiFetch.nonceEndpoint).then((response) => {
+        if (!response.ok) {
+          return Promise.reject(error);
+        }
+        return response.text();
+      }).then((text) => {
+        apiFetch.nonceMiddleware.nonce = text;
+        return apiFetch(options);
+      });
+    });
+  };
+  apiFetch.use = registerMiddleware;
+  apiFetch.setFetchHandler = setFetchHandler;
+  apiFetch.privateApis = {};
+  lock(apiFetch.privateApis, {
+    enablePreloadMultiUse,
+    clearPreloadedData
+  });
+  apiFetch.createNonceMiddleware = nonce_default;
+  apiFetch.createPreloadingMiddleware = preloading_default;
+  apiFetch.createRootURLMiddleware = root_url_default;
+  apiFetch.fetchAllMiddleware = fetch_all_middleware_default;
+  apiFetch.mediaUploadMiddleware = media_upload_default;
+  apiFetch.createThemePreviewMiddleware = theme_preview_default;
+  var index_default = apiFetch;
+  return __toCommonJS(index_exports);
+})();
+if (typeof wp.apiFetch === 'object' && wp.apiFetch.default) { wp.apiFetch = wp.apiFetch.default; }
+(window.wp ||= {}).apiFetch = wp.apiFetch;
+})();
